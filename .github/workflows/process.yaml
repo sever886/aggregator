@@ -25,7 +25,7 @@ env:
   # workflow mode
   WORKFLOW_MODE: ${{ vars.WORKFLOW_MODE }}
 
-  # include spwcial protocols, such vless hysteria2 and hysteria
+  # include special protocols, such vless hysteria2 and hysteria
   ENABLE_SPECIAL_PROTOCOLS: ${{ vars.ENABLE_SPECIAL_PROTOCOLS }}
 
 jobs:
@@ -49,20 +49,7 @@ jobs:
         run: pip3 install -r requirements.txt
 
       - name: Inject push token into config
-        run: |
-          python3 - <<'PYEOF'
-          import json, os
-          conf_path = os.environ.get("SUBSCRIBE_CONF", "subscribe/config.json")
-          token = os.environ.get("PUSH_TOKEN", "")
-          if not token:
-              print("WARNING: PUSH_TOKEN secret is empty, push will fail")
-          with open(conf_path, "r", encoding="utf-8") as f:
-              cfg = json.load(f)
-          cfg["storage"]["token"] = token
-          with open(conf_path, "w", encoding="utf-8") as f:
-              json.dump(cfg, f, ensure_ascii=False, indent=4)
-          print(f"Injected push token into {conf_path} (token length: {len(token)})")
-          PYEOF
+        run: python3 inject_token.py
 
       - name: Process
         run: python -u subscribe/process.py --overwrite
