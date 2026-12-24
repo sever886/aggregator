@@ -1,4 +1,5 @@
 name: Process
+
 on:
   schedule:
     - cron: "05 03 * * *"
@@ -46,6 +47,22 @@ jobs:
 
       - name: Install
         run: pip3 install -r requirements.txt
+
+      - name: Inject push token into config
+        run: |
+          python3 - <<'PYEOF'
+          import json, os
+          conf_path = os.environ.get("SUBSCRIBE_CONF", "subscribe/config.json")
+          token = os.environ.get("PUSH_TOKEN", "")
+          if not token:
+              print("WARNING: PUSH_TOKEN secret is empty, push will fail")
+          with open(conf_path, "r", encoding="utf-8") as f:
+              cfg = json.load(f)
+          cfg["storage"]["token"] = token
+          with open(conf_path, "w", encoding="utf-8") as f:
+              json.dump(cfg, f, ensure_ascii=False, indent=4)
+          print(f"Injected push token into {conf_path} (token length: {len(token)})")
+          PYEOF
 
       - name: Process
         run: python -u subscribe/process.py --overwrite
