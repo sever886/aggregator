@@ -1,0 +1,138 @@
+{
+    "sites": [
+        {
+            "name": "ermao-clash",
+            "enable": true,
+            "domain": "",
+            "subscribe": [
+                "https://blog.ermao.net/sub/clash/ermao.net"
+            ],
+            "push_to": [
+                "free"
+            ],
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 3.0,
+            "require_tls": false,
+            "count": 1,
+            "coupon": "",
+            "renew": null
+        },
+        {
+            "name": "ermao-v2ray",
+            "enable": true,
+            "domain": "",
+            "subscribe": [
+                "https://blog.ermao.net/sub/v2ray/ermao.net"
+            ],
+            "push_to": [
+                "free"
+            ],
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 3.0,
+            "require_tls": false,
+            "count": 1,
+            "coupon": "",
+            "renew": null
+        }
+    ],
+    "crawl": {
+        "enable": false,
+        "exclude": "",
+        "max_fails": 5,
+        "include_nodes": true,
+        "persist": {
+            "subscribe": "crawledsubs",
+            "nodes": "crawledproxies"
+        },
+        "task": {
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "check_alive": true
+        },
+        "telegram": {
+            "enable": false,
+            "pages": 2,
+            "exclude": "",
+            "channels": {}
+        },
+        "google": {
+            "enable": false
+        },
+        "yandex": {
+            "enable": false
+        },
+        "github": {
+            "enable": false
+        },
+        "twitter": {
+            "enable": false
+        },
+        "repositories": [],
+        "pages": [],
+        "scripts": []
+    },
+    "groups": {
+        "free": {
+            "emoji": true,
+            "list_only": false,
+            "targets": {
+                "clash": "free-clash",
+                "singbox": "free-singbox",
+                "v2ray": "free-v2ray"
+            },
+            "regularize": {
+                "enable": false
+            }
+        }
+    },
+    "storage": {
+        "engine": "gist",
+        "token": "",
+        "items": {
+            "free-clash": {
+                "username": "sever886",
+                "gist_id": "c2df1f5bfff49a03caf698ed182d4756",
+                "filename": "free-clash.yaml",
+                "file_id": "",
+                "local": ""
+            },
+            "free-singbox": {
+                "username": "sever886",
+                "gist_id": "fc534876ad4bbae06915569c49dbf082",
+                "filename": "free-singbox.json",
+                "file_id": "",
+                "local": ""
+            },
+            "free-v2ray": {
+                "username": "sever886",
+                "gist_id": "e0079ce5e5968c81e1bf7bd069a7d315",
+                "filename": "free-v2ray.txt",
+                "file_id": "",
+                "local": ""
+            },
+            "crawledsubs": {
+                "username": "",
+                "gist_id": "",
+                "filename": "",
+                "file_id": "output/crawled/crawledsubs.json",
+                "local": ""
+            },
+            "crawledproxies": {
+                "username": "",
+                "gist_id": "",
+                "filename": "",
+                "file_id": "output/crawled/crawledproxies.yaml",
+                "local": ""
+            }
+        }
+    }
+}
